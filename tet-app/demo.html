@@ -64,6 +64,15 @@ brand:{500:'#f97316',600:'#ea580c',700:'#c2410c'}
       <div class="lg:hidden text-center mb-6"><div class="w-14 h-14 rounded-2xl bg-brand-600 mx-auto flex items-center justify-center font-black text-white text-2xl shadow-lg shadow-brand-600/30">TET</div><h1 class="text-xl font-black mt-3">TET — Contrôle industriel</h1></div>
 
       <div class="card p-6 sm:p-8 shadow-2xl">
+        <h2 class="font-black text-lg">Prototype de TET</h2>
+        <p class="text-xs text-slate-400 mt-1">Choisissez un compte pour découvrir ses fonctions. Aucun mot de passe : les données sont des exemples. Vous pouvez changer de compte à tout moment avec le bouton Déconnexion.</p>
+        <div class="space-y-3 mt-5">
+<button type="button" @click="quickLogin('admin@tet.dz')" class="w-full text-left p-4 bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-brand-600 rounded-xl transition"><div class="flex items-center justify-between"><div class="text-sm font-bold text-brand-500">Administrateur</div><span class="text-[10px] text-slate-500 font-mono">admin@tet.dz</span></div><div class="text-[11px] text-slate-400 mt-1">Accès complet : tableau de bord, machines, stock, rapports, audit, équipe et paramètres.</div></button><button type="button" @click="quickLogin('maint@tet.dz')" class="w-full text-left p-4 bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-brand-600 rounded-xl transition"><div class="flex items-center justify-between"><div class="text-sm font-bold text-brand-500">Superviseur (Responsable Maintenance)</div><span class="text-[10px] text-slate-500 font-mono">maint@tet.dz</span></div><div class="text-[11px] text-slate-400 mt-1">Pilotage : tableau de bord, analyses, tâches, machines, stock, incidents et audit.</div></button><button type="button" @click="quickLogin('tech@tet.dz')" class="w-full text-left p-4 bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-brand-600 rounded-xl transition"><div class="flex items-center justify-between"><div class="text-sm font-bold text-brand-500">Technicien</div><span class="text-[10px] text-slate-500 font-mono">tech@tet.dz</span></div><div class="text-[11px] text-slate-400 mt-1">Terrain : tâches, interventions, rapports de panne, historique et machines.</div></button><button type="button" @click="quickLogin('mag@tet.dz')" class="w-full text-left p-4 bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-brand-600 rounded-xl transition"><div class="flex items-center justify-between"><div class="text-sm font-bold text-brand-500">Magasinier</div><span class="text-[10px] text-slate-500 font-mono">mag@tet.dz</span></div><div class="text-[11px] text-slate-400 mt-1">Stock : pièces de rechange, seuils d’alerte et mouvements.</div></button>
+        </div>
+        <p class="text-[10px] text-slate-600 text-center mt-5">Version de démonstration identique à la version finale. Les modifications restent dans votre navigateur.</p>
+      </div>
+
+      <div x-show="false" x-cloak class="card p-6 sm:p-8 shadow-2xl">
         <div x-show="!recovery" class="grid grid-cols-2 gap-1 p-1 bg-slate-950 rounded-xl border border-slate-800 mb-6">
           <button type="button" @click="setMode('login')" class="btn" :class="authMode==='login'?'btn-brand':'text-slate-400'">Connexion</button>
           <button type="button" @click="setMode('signup')" class="btn" :class="authMode==='signup'?'btn-brand':'text-slate-400'">Créer un compte</button>
@@ -195,7 +204,7 @@ brand:{500:'#f97316',600:'#ea580c',700:'#c2410c'}
               <button @click="searchAll()" class="absolute right-2 top-1.5 text-slate-500"><i data-lucide="search" class="w-4 h-4"></i></button>
             </div>
             <select x-show="currentUser?.role==='super_admin'" x-cloak class="input !w-auto !py-2 text-xs" :value="viewAs||'super_admin'" @change="setViewAs($event.target.value)" title="Voir l’application comme un autre rôle" aria-label="Vue par rôle">
-              <option value="super_admin">Vue : tous les accès</option><option value="resp_maint">Vue : Responsable Maintenance</option><option value="technician">Vue : Technicien</option><option value="magasinier">Vue : Magasinier</option>
+              <option value="super_admin">Vue : tous les accès</option><option value="resp_maint">Vue : Superviseur</option><option value="technician">Vue : Technicien</option><option value="magasinier">Vue : Magasinier</option>
             </select>
             <button @click="toggleDeviceMode()" class="btn btn-dark flex items-center gap-1.5 px-2.5 py-2 text-xs" :title="deviceMode === 'pc' ? 'Basculer en mode Téléphone' : 'Basculer en mode PC'">
               <i :data-lucide="deviceMode === 'pc' ? 'smartphone' : 'monitor'" class="w-4 h-4 text-brand-500"></i>
@@ -472,7 +481,6 @@ async init(){
  if(SB){SB.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')this.recovery=true})}
  let demo=null;try{const sv=localStorage.getItem('tet_current_user');if(sv){const u=JSON.parse(sv);if(u&&u.demo)demo=u}}catch(e){}
  if(demo){this.startDemo(demo,false)}
- else{this.startDemo(this.users[3],false);this.flashMsg('Version de démonstration : données d’exemple, aucun compte requis. Changez de rôle avec « Vue » en haut.')}
  if(false&&SB){try{await new Promise(r=>setTimeout(r,50));const {data}=await SB.auth.getSession();if(data&&data.session&&!this.recovery)await this.startCloudSession(data.session.user,false)}catch(e){}}
  setInterval(()=>{if(this.cloud&&this.currentUser&&this.currentUser.role!=='pending'&&!this.modal)this.loadAll()},30000);
  this.$nextTick(()=>lucide.createIcons());
